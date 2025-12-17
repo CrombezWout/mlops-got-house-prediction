@@ -1,0 +1,6 @@
+$schema: https://azuremlschemas.azureedge.net/latest/data.schema.json
+name: got-train-test-split
+version: 1
+description: Train and test split data from GOT persona dataset
+type: uri_folder
+path: azureml://datastores/workspaceblobstore/paths/azureml/ExperimentRun/dcid.teal_soursop_h2yw2twpj3/output_dir

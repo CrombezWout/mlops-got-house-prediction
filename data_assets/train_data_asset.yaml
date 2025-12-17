@@ -1,0 +1,6 @@
+$schema: https://azuremlschemas.azureedge.net/latest/data.schema.json
+name: got-train-data
+version: 1
+description: Training data from GOT persona dataset (80% split)
+type: uri_folder
+path: azureml://datastores/workspaceblobstore/paths/azureml/teal_soursop_h2yw2twpj3/output_dir/

@@ -1,0 +1,6 @@
+$schema: https://azuremlschemas.azureedge.net/latest/model.schema.json
+name: got-house-model
+version: 1
+description: House affiliation classifier trained via full pipeline
+type: custom_model
+path: azureml://jobs/crimson_apple_hjbml4xyw5/outputs/pipeline_model

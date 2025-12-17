@@ -1,0 +1,28 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: train_got
+version: 0.1.3
+display_name: Train (GOT)
+type: command
+
+inputs:
+  train_data:
+    type: uri_folder
+  target_col:
+    type: string
+    default: house_affiliation
+
+outputs:
+  model_output:
+    type: uri_folder
+  metrics_output:
+    type: uri_folder
+
+code: ./code
+environment: azureml:aml-training:0.1.1
+
+command: >-
+  python train.py
+  --train_data ${{inputs.train_data}}
+  --target_col ${{inputs.target_col}}
+  --model_output ${{outputs.model_output}}
+  --metrics_output ${{outputs.metrics_output}}

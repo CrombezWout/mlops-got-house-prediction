@@ -1,0 +1,62 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+display_name: got-full-pipeline
+experiment_name: mlops-exam
+
+identity:
+  type: user_identity
+
+settings:
+  default_compute: azureml:cpu-cluster
+
+outputs:
+  pipeline_model:
+    type: uri_folder
+  pipeline_test_metrics:
+    type: uri_folder
+
+jobs:
+  prep:
+    type: command
+    component: azureml:dataprep_got:0.1.2
+    inputs:
+      input_data:
+        type: mltable
+        path: azureml:got-persona-tabular:1
+      test_size: 0.2
+      random_state: 42
+    outputs:
+      train_data: {}
+      test_data: {}
+
+  train:
+    type: command
+    component: azureml:train_got:0.1.3
+    inputs:
+      train_data: ${{parent.jobs.prep.outputs.train_data}}
+      target_col: house_affiliation
+    outputs:
+      model_output:
+        type: uri_folder
+        path: ${{parent.outputs.pipeline_model}}
+      metrics_output: {}
+
+  evaluate:
+    type: command
+    component: azureml:evaluate_got:0.1.0
+    inputs:
+      test_data: ${{parent.jobs.prep.outputs.test_data}}
+      model_dir: ${{parent.jobs.train.outputs.model_output}}
+      target_col: house_affiliation
+    outputs:
+      metrics_output:
+        type: uri_folder
+        path: ${{parent.outputs.pipeline_test_metrics}}
+
+  register_model:
+    type: command
+    component: azureml://registries/azureml/components/register_model/versions/0.0.21
+    inputs:
+      model_path: ${{parent.jobs.train.outputs.model_output}}
+      model_name: got-house-model
+      model_type: custom_model

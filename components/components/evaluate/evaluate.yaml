@@ -1,0 +1,28 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: evaluate_got
+version: 0.1.0
+display_name: Evaluate (GOT)
+type: command
+
+inputs:
+  test_data:
+    type: uri_folder
+  model_dir:
+    type: uri_folder
+  target_col:
+    type: string
+    default: house_affiliation
+
+outputs:
+  metrics_output:
+    type: uri_folder
+
+code: ./code
+environment: azureml:aml-evaluation:0.1.0
+
+command: >-
+  python evaluate.py
+  --test_data ${{inputs.test_data}}
+  --model_dir ${{inputs.model_dir}}
+  --metrics_output ${{outputs.metrics_output}}
+  --target_col ${{inputs.target_col}}

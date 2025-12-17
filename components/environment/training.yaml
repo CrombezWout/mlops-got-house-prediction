@@ -1,0 +1,6 @@
+$schema: https://azuremlschemas.azureedge.net/latest/environment.schema.json
+name: aml-training
+version: 0.1.1
+description: Environment for model training with MLflow
+conda_file: ../components/train/conda.yaml
+image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu20.04

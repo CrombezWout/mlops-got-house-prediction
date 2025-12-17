@@ -1,0 +1,23 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+display_name: Register GOT House Model
+experiment_name: mlops-exam
+
+settings:
+  default_compute: azureml:cpu-cluster
+
+inputs:
+  model_path:
+    type: uri_folder
+    path: azureml://jobs/crimson_apple_hjbml4xyw5/outputs/pipeline_model
+  model_name: got-house-model
+  model_type: custom_model
+
+jobs:
+  register_model_job:
+    type: command
+    component: azureml://registries/azureml/components/register_model/versions/0.0.21
+    inputs:
+      model_path: ${{parent.inputs.model_path}}
+      model_name: ${{parent.inputs.model_name}}
+      model_type: ${{parent.inputs.model_type}}

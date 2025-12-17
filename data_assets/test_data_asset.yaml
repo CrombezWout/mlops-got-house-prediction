@@ -1,0 +1,6 @@
+$schema: https://azuremlschemas.azureedge.net/latest/data.schema.json
+name: got-test-data
+version: 1
+description: Testing data from GOT persona dataset (20% split)
+type: uri_folder
+path: azureml://datastores/workspaceblobstore/paths/azureml/teal_soursop_h2yw2twpj3/output_dir/

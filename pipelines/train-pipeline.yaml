@@ -1,0 +1,20 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+display_name: got-train-pipeline
+experiment_name: mlops-exam
+
+settings:
+  default_compute: azureml:cpu-cluster
+
+jobs:
+  train:
+    type: command
+    component: azureml:train_got:0.1.0
+    inputs:
+      train_data:
+        type: mltable
+        path: azureml:train:1
+      target_col: house_affiliation
+    outputs:
+      model_output: {}
+      metrics_output: {}

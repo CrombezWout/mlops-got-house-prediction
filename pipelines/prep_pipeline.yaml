@@ -1,0 +1,20 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+display_name: got-prep-pipeline
+experiment_name: mlops-exam
+
+settings:
+  default_compute: azureml:cpu-cluster
+
+jobs:
+  prep:
+    type: command
+    component: azureml:dataprep_got:0.1.1
+    inputs:
+      input_data:
+        type: mltable
+        path: azureml:got-persona-tabular:1
+      test_size: 0.2
+      random_state: 42
+    outputs:
+      output_dir: {}

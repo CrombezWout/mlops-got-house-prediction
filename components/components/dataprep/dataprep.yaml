@@ -1,0 +1,32 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: dataprep_got
+version: 0.1.2
+display_name: Data Prep (GOT)
+type: command
+
+inputs:
+  input_data:
+    type: mltable
+  test_size:
+    type: number
+    default: 0.2
+  random_state:
+    type: integer
+    default: 42
+
+outputs:
+  train_data:
+    type: uri_folder
+  test_data:
+    type: uri_folder
+
+code: ./code
+environment: azureml:aml-preprocessing:0.1.0
+
+command: >-
+  python prep_data.py
+  --input_data ${{inputs.input_data}}
+  --train_output ${{outputs.train_data}}
+  --test_output ${{outputs.test_data}}
+  --test_size ${{inputs.test_size}}
+  --random_state ${{inputs.random_state}}

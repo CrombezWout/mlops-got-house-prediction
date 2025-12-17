@@ -1,0 +1,6 @@
+$schema: https://azuremlschemas.azureedge.net/latest/environment.schema.json
+name: aml-evaluation
+version: 0.1.0
+description: Environment for evaluation
+conda_file: ../components/evaluate/conda.yaml
+image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu20.04
